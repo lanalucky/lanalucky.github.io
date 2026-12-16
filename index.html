@@ -7,7 +7,8 @@
 <meta name="description" content="Ботокс, кератин, нанопластика, многоступенчатая реконструкция, полировка, антихимия и холодное восстановление волос. Мастер Светлана, м. Автозаводская, с 2020 года. 5,0 на Яндекс Картах. Цены и онлайн-запись.">
 <meta property="og:title" content="Lana Lucky — уютная студия восстановления волос">
 <meta property="og:description" content="Ботокс, кератин, нанопластика и реконструкция волос у м. Автозаводская. 5,0 ★ на Яндекс Картах.">
-<meta property="og:image" content="img/studio.jpg">
+<meta property="og:image" content="https://lanalucky.github.io/img/studio.jpg">
+<meta property="og:url" content="https://lanalucky.github.io/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fff7f4">
 <link rel="icon" href="https://lanalucky.github.io/images/favicon/favicon-32x32.png">
@@ -1145,6 +1146,7 @@ footer.site a{color:#f3bfd0}
   update();
 
   form.phone.addEventListener('input', e => {
+    if (e.inputType && e.inputType.startsWith('delete')) return; // при стирании не переставляем скобки
     let d = e.target.value.replace(/\D/g,'');
     if (!d) { e.target.value=''; return; }
     if (d[0] === '8') d = '7' + d.slice(1);
@@ -1202,6 +1204,7 @@ footer.site a{color:#f3bfd0}
       : `https://t.me/${TG_USER}?text=${encodeURIComponent(msg)}`;
     const copyP = copyText(msg);
     const win = window.open(url, '_blank');
+    if (win) win.opener = null; // открытая вкладка не может управлять нашей страницей
     const copied = await copyP;
     const app = via === 'wa' ? 'WhatsApp' : via === 'max' ? 'Max' : 'Telegram';
     const paste = copied
