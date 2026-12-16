@@ -1191,20 +1191,31 @@ footer.site a{color:#f3bfd0}
       'Примерно по сайту: ' + calc().text
     ].filter(x => x !== null).join('\n');
 
-    const copied = await copyText(msg);
     const done = document.getElementById('done');
-    // Max не умеет подставлять текст по ссылке: копируем заявку и просим вставить
+    // Telegram в личном чате часто не подставляет текст сам, Max не умеет вовсе:
+    // поэтому всегда копируем заявку и просим вставить. Копирование запускаем
+    // и окно открываем СРАЗУ (без await), иначе браузер блокирует новое окно.
     const url = via === 'wa' ? `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`
       : via === 'max' ? MAX_URL
       : `https://t.me/${TG_USER}?text=${encodeURIComponent(msg)}`;
+    const copyP = copyText(msg);
     const win = window.open(url, '_blank');
-    if (!win) location.href = url;
-    done.textContent = via === 'wa'
-      ? 'Открыли WhatsApp с готовой заявкой. Осталось нажать «Отправить» ✨'
-      : via === 'max'
-      ? 'Открыли Max. ' + (copied ? 'Текст заявки уже скопирован: вставь его в чат (удерживай поле ввода → «Вставить») и отправь ✨' : 'Напиши в чат, на какую процедуру хочешь записаться ✨')
-      : 'Открыли Telegram. ' + (copied ? 'Текст заявки уже скопирован: если он не подставился сам, вставь его в чат и отправь ✨' : 'Если текст не подставился, просто напиши, на какую процедуру хочешь записаться ✨');
+    const copied = await copyP;
+    const app = via === 'wa' ? 'WhatsApp' : via === 'max' ? 'Max' : 'Telegram';
+    const paste = copied
+      ? `Текст заявки уже скопирован: если он не появился в чате сам, вставь его в поле сообщения (на телефоне — удерживай поле → «Вставить», на компьютере — Ctrl+V) и нажми «Отправить» ✨`
+      : `Если текст не появился в чате, просто напиши, на какую процедуру хочешь записаться ✨`;
+    done.innerHTML = '';
+    done.append((win ? `Открыли ${app}. ` : '') + (via === 'wa' && copied ? 'Осталось нажать «Отправить». Если текст не подставился, вставь его: он уже скопирован ✨' : paste));
+    if (!win) {
+      const a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'btn btn-primary'; a.style.marginTop = '10px';
+      a.textContent = `Открыть ${app}`;
+      done.append(document.createElement('br'), a);
+    }
     done.classList.add('show');
+    done.scrollIntoView({block:'nearest'});
   });
 })();
 </script>
