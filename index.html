@@ -375,7 +375,8 @@ details .ans ol{margin:0;padding-left:20px}
 .estimate .flabel{margin:0;color:var(--ink)}
 .estimate small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:3px;max-width:340px}
 .est-val{font-family:var(--serif);font-size:36px;font-weight:600;color:var(--accent);line-height:1}
-.send{display:grid;gap:10px;margin-top:18px}
+.send-note{font-size:12.5px;color:var(--muted);margin:18px 0 0;line-height:1.45}
+.send{display:grid;gap:10px;margin-top:10px}
 @media(min-width:640px){.send{grid-template-columns:1fr 1fr}.send .btn-tg{grid-column:1/-1}}
 .btn-tg{background:#2aabee;color:#fff}
 .btn-tg:hover{background:#1f97d6}
@@ -887,6 +888,7 @@ footer.site a{color:#f3bfd0}
           <div class="est-val" id="estVal">—</div>
         </div>
 
+        <p class="send-note">💡 Для Telegram и Max: текст заявки скопируется сам. Если он не появится в чате, просто вставь его (удерживай поле сообщения → «Вставить» или Ctrl+V) и отправь.</p>
         <div class="send">
           <button type="submit" class="btn btn-tg" data-via="tg"><svg><use href="#i-tg"/></svg>Отправить в Telegram</button>
           <button type="submit" class="btn btn-wa" data-via="wa"><svg><use href="#i-wa"/></svg>Отправить в WhatsApp</button>
